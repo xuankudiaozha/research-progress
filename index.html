@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>科研进度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#192e40;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:auto;padding:clamp(20px,5vw,64px) 24px}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:24px}h1{font-size:1.8rem;line-height:1.3;margin:0 auto 0 0}
+output{font-variant-numeric:tabular-nums;font-size:.95rem;color:#476077}
+input,select,button{color:inherit;background:white;border:1px solid #ccd6df;border-radius:8px;font:inherit;padding:.55rem .8rem;min-width:0}
+button,select{cursor:pointer}button:hover{border-color:#275e74}input{flex:1 1 15rem}nav{margin-bottom:16px}
+section{border:1px solid #dbe3eb;border-radius:12px;overflow:hidden;background:white}
+table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+th,td{padding:1.05rem 1.3rem;border-bottom:1px solid #e5ebf0}
+th{font-weight:500;color:#455e72;background:#eef3f7;font-size:.9rem}
+tr:last-child td{border:0}td:first-child{font-weight:650;font-variant-numeric:tabular-nums;color:#14516b}
+tbody tr:hover{background:#f7fbfe}td:nth-child(4){color:#546779}
+tr[data-d="Go"] td:nth-child(4){color:#007552;font-weight:650}
+tr[data-d="Revise"] td:nth-child(4){color:#905500}
+tr[data-d="Stop"] td:nth-child(4){color:#a8364a}
+p{text-align:center;color:#4d6575}
+@media(max-width:720px){main{padding:25px 9px}header,nav{padding:0 4px}nav{gap:6px}input{flex-basis:100%}select,button{font-size:.86rem;padding:8px 5px}select{flex:1}th,td{padding:15px 3px;font-size:clamp(.77rem,3.4vw,1rem)}td:first-child{font-size:.8rem}section{overflow:auto}h1{font-size:1.45rem}}
+</style>
+<main>
+<header><h1>科研进度</h1><output aria-live="polite"></output></header>
+<nav aria-label="筛选课题">
+<input type="search" placeholder="搜索课题或研究方向" aria-label="搜索课题或研究方向">
+<select aria-label="阶段"><option value="">全部阶段</option></select>
+<select aria-label="决策"><option value="">全部决策</option></select>
+<button type="button">重置</button>
+</nav>
+<section>
+<table aria-label="科研进度总览"><thead><tr><th>课题</th><th>研究方向</th><th>当前阶段</th><th>决策</th><th>下一步</th></tr></thead>
+<tbody><tr><td>P11-49</td><td>关节置换</td><td>撰稿</td><td>待判断</td><td>审核初稿</td></tr>
+<tr><td>P11-45</td><td>心血管</td><td>补充分析</td><td>待判断</td><td>结果复审</td></tr>
+<tr><td>P11-48C</td><td>骨肌健康</td><td>补充分析</td><td>待判断</td><td>结果复审</td></tr>
+<tr><td>J21</td><td>术后功能</td><td>方法优化</td><td>待判断</td><td>方法复审</td></tr>
+<tr><td>P28</td><td>跌倒损伤</td><td>人工核验</td><td>Go</td><td>核对分类</td></tr>
+<tr><td>P11-48A</td><td>骨肌健康</td><td>初步分析</td><td>待判断</td><td>讨论方案</td></tr>
+<tr><td>P11-48B</td><td>骨肌健康</td><td>初步分析</td><td>待判断</td><td>讨论方案</td></tr>
+<tr><td>B16</td><td>临床评估</td><td>初步分析</td><td>待判断</td><td>结果复审</td></tr>
+<tr><td>T18</td><td>骨肌健康</td><td>初步分析</td><td>待判断</td><td>结果复审</td></tr>
+<tr><td>Z08</td><td>代谢健康</td><td>孵化准备</td><td>待判断</td><td>整理证据</td></tr>
+<tr><td>NiTi-A</td><td>骨科材料</td><td>实验设计</td><td>Go</td><td>方案验证</td></tr>
+<tr><td>NiTi-B</td><td>骨科器械</td><td>实验设计</td><td>Go</td><td>方案验证</td></tr>
+<tr><td>NiTi-R</td><td>材料综述</td><td>文献筛选</td><td>Go</td><td>整理证据</td></tr>
+<tr><td>Q01</td><td>心血管</td><td>选题评估</td><td>待判断</td><td>讨论方案</td></tr>
+<tr><td>O20</td><td>术后康复</td><td>选题评估</td><td>待判断</td><td>讨论方案</td></tr>
+<tr><td>O03</td><td>活动能力</td><td>选题评估</td><td>待判断</td><td>讨论方案</td></tr></tbody></table>
+<p hidden>没有符合条件的课题</p>
+</section>
+</main>
+<script>
+const q=s=>document.querySelector(s), rows=Array.from(q("tbody").rows);
+const [stage,decision]=document.querySelectorAll("select"),input=q("input");
+for(const r of rows)r.dataset.d=r.cells[3].textContent;
+for(const [el,i] of [[stage,2],[decision,3]]){
+  for(const v of new Set(rows.map(r=>r.cells[i].textContent)))el.add(new Option(v,v));
+}
+function filter(){
+  let count=0;
+  for(const r of rows){
+    r.hidden=!!((stage.value&&r.cells[2].textContent!==stage.value)||
+      (decision.value&&r.dataset.d!==decision.value)||
+      !r.textContent.toLowerCase().includes(input.value.trim().toLowerCase()));
+    if(!r.hidden)count++;
+  }
+  q("output").textContent=count===rows.length?'共 '+count+' 个课题':count+' / '+rows.length+' 个课题';
+  q("p").hidden=count!==0;
+}
+input.oninput=stage.onchange=decision.onchange=filter;
+q("button").onclick=()=>{input.value=stage.value=decision.value='';filter()};
+filter();
+</script>
+</html>
